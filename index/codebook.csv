@@ -1,0 +1,47 @@
+file,variable,definition,unit
+panel,iso3,ISO 3166-1 alpha-3 code,
+panel,country,Economy name (Ember),
+panel,Continent,Continent (Ember),
+panel,Ember region,Region (Ember),
+panel,OECD member,OECD member (True/False),
+panel,EU member,EU member (True/False),
+panel,year,Year,
+panel,total,"Total generation, E",TWh
+panel,clean,"Clean generation C: hydro, wind, solar, nuclear, bioenergy, other renewables",TWh
+panel,cleanN,"Normalised clean generation C^N, bounded to [0, E]",TWh
+panel,X,"Clean share of generation, 100 C/E",%
+panel,XN,"Normalised clean share, 100 C^N/E",%
+panel,gW,"Weather gap (hydro and wind), 100 (dev_Hydro + dev_Wind)/E after bounding",pp
+panel,gO,"Nuclear-availability gap, 100 dev_Nuclear/E after bounding",pp
+panel,dev_Hydro,Actual minus normalised hydro generation (before bounding),TWh
+panel,dev_Wind,Actual minus normalised wind generation (before bounding),TWh
+panel,dev_Nuclear,Actual minus normalised nuclear generation (before bounding),TWh
+panel,peak_year,Year of the running peak of X,
+panel,M,Running peak of X,%
+panel,DD,"ETGEI: drawdown from the running peak, M - X",pp
+panel,DD_pct,"ETGEI relative to the peak, 100 DD/M",% of peak
+panel,W,"Weather/resource component, gW(peak) - gW(t)",pp
+panel,O,"Nuclear-availability component, gO(peak) - gO(t)",pp
+panel,D,Demand-dilution component (Shapley part due to total generation),pp
+panel,S,Structural component (Shapley part due to normalised clean generation),pp
+panel,DDN,ETGEI-WN: drawdown of the normalised share from its running peak,pp
+panel,DDN_pct,ETGEI-WN relative to the peak of XN,% of peak
+panel,DDN_lower,"ETGEI-WN, minimum across trailing, centred and full-sample windows",pp
+panel,DDN_upper,"ETGEI-WN, maximum across trailing, centred and full-sample windows",pp
+panel,micro_flag,Total generation below 1 TWh in the latest year (True/False),
+episodes,peak_year,Year of the peak that opens the episode,
+episodes,trough_year,Year of the lowest clean share before recovery,
+episodes,rec_year,Year the share returns to within 0.5 pp of the peak (missing if censored),
+episodes,last_year,Last year observed for the economy,
+episodes,recovered,Episode recovered before the last year (True/False),
+episodes,peak_X,Clean share at the peak,%
+episodes,trough_X,Clean share at the trough,%
+episodes,depth_pp,"Depth, peak_X - trough_X",pp
+episodes,total_TWh_peak,Total generation at the peak,TWh
+episodes,"W, O, D, S",Components at the trough (sum to depth_pp),pp
+episodes,dur_years,"Years from the peak to recovery, or to the last year if censored",years
+episodes,dominant,Component with the largest share of the positive components,
+episodes,dominant_share,Share of the dominant component in the sum of positive components,0-1
+episodes,type,"Episode type: dominant component if its share is at least 0.5, otherwise mixed",
+episodes,"share_W, share_O, share_S, share_D",Shares of each component in the sum of positive components,0-1
+episodes,micro_flag,Total generation below 1 TWh in the latest year (True/False),

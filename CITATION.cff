@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use ETGEI-D, please cite it as below."
+title: "ETGEI-D: Energy Transition Gains Erosion Index and its decomposition"
+type: dataset
+version: "0.1"
+date-released: "2026-12-06"
+authors:
+  - family-names: Roudane
+    given-names: Merwan
+    email: merwanroudane920@gmail.com
+repository-code: "https://github.com/merwanroudane/ETGEI-D"
+license: CC-BY-4.0
+keywords:
+  - energy transition
+  - clean electricity
+  - drawdown index
+  - hydropower
+  - nuclear availability
+  - Ember
