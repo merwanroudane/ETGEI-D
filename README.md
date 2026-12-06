@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" alt="ETGEI-D: Energy Transition Gains Erosion Index and its decomposition" width="100%"></p>
+
 # ETGEI-D: Energy Transition Gains Erosion Index and its decomposition
 
 ETGEI-D measures how far an economy's clean-electricity share lies below the best level it has already reached, and splits that gap exactly into four sources: weather, nuclear availability, demand dilution and structural loss of clean output. It covers **206 economies, 2000–2025**, and is built from public Ember data with the normalisation rules of the EU Renewable Energy Directive.
@@ -83,6 +85,7 @@ An episode runs from a running peak until the clean share returns to within 0.5 
 | `data/raw/ember_yearly.csv` | Ember input data as downloaded on 6 December 2026 |
 | `code/etgei_core.py` | Builds the index from the Ember file |
 | `code/00_download.py` | Downloads the latest Ember release (and World Bank indicators) |
+| `code/make_banner.py` | Draws the banner above from the released panel |
 
 ### Main panel variables
 
