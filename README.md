@@ -14,48 +14,58 @@ A falling clean share can reflect a dry year, a reactor outage, demand growing f
 
 ## Definition
 
-Let $C_{it}$ be clean generation (hydro, wind, solar, nuclear, bioenergy and other renewables) and $E_{it}$ total generation of economy $i$ in year $t$. The clean share and its drawdown from the running peak are
+Let $`C_{it}`$ be clean generation (hydro, wind, solar, nuclear, bioenergy and other renewables) and $`E_{it}`$ total generation of economy $`i`$ in year $`t`$. The clean share and its drawdown from the running peak are
 
-$$X_{it} = 100\,\frac{C_{it}}{E_{it}}, \qquad M_{it} = \max_{s \le t} X_{is}, \qquad DD_{it} = M_{it} - X_{it} \ge 0 .$$
+```math
+X_{it} = 100 \frac{C_{it}}{E_{it}}, \qquad M_{it} = \max_{s \le t} X_{is}, \qquad DD_{it} = M_{it} - X_{it} \ge 0 .
+```
 
-$DD_{it}$, in percentage points (pp), is the **ETGEI**: the part of the clean share already achieved that has since been lost. It is zero whenever an economy is at its best performance to date.
+$`DD_{it}`$, in percentage points (pp), is the **ETGEI**: the part of the clean share already achieved that has since been lost. It is zero whenever an economy is at its best performance to date.
 
 ### Normalisation
 
 Hydro, wind and nuclear output are replaced by their normalised values, following Annex II of the EU Renewable Energy Directive (Directive 2009/28/EC; Directive (EU) 2018/2001):
 
 - **Hydro:** mean capacity factor of the last 15 years multiplied by end-of-year capacity.
-- **Wind:** output summed over the last five years divided by summed average capacity, multiplied by average capacity in year $t$.
+- **Wind:** output summed over the last five years divided by summed average capacity, multiplied by average capacity in year $`t`$.
 - **Nuclear:** the wind rule. The Directive does not normalise nuclear output; we extend the wind rule to it because outages, inspections and refuelling cycles move nuclear output from year to year without any change in the reactor fleet.
 
-Normalised clean output $C^{N}_{it}$ is bounded to $[0, E_{it}]$. The observed share then splits into the normalised share and two gaps:
+Normalised clean output $`C^{N}_{it}`$ is bounded to $`[0, E_{it}]`$. The observed share then splits into the normalised share and two gaps:
 
-$$X_{it} = X^{N}_{it} + g^{W}_{it} + g^{O}_{it}, \qquad X^{N}_{it} = 100\,\frac{C^{N}_{it}}{E_{it}},$$
+```math
+X_{it} = X^{N}_{it} + g^{W}_{it} + g^{O}_{it}, \qquad X^{N}_{it} = 100 \frac{C^{N}_{it}}{E_{it}},
+```
 
-where $g^{W}$ is the weather gap (hydro and wind) and $g^{O}$ the nuclear-availability gap. A negative $g^{W}$ indicates a dry or calm year.
+where $`g^{W}`$ is the weather gap (hydro and wind) and $`g^{O}`$ the nuclear-availability gap. A negative $`g^{W}`$ indicates a dry or calm year.
 
 ### Decomposition
 
-With $p$ the year of the running peak, the drawdown splits exactly into four components:
+With $`p`$ the year of the running peak, the drawdown splits exactly into four components:
 
-$$DD_{it} = W_{it} + O_{it} + D_{it} + S_{it},$$
+```math
+DD_{it} = W_{it} + O_{it} + D_{it} + S_{it},
+```
 
-$$W_{it} = g^{W}_{ip} - g^{W}_{it}, \qquad O_{it} = g^{O}_{ip} - g^{O}_{it},$$
+```math
+W_{it} = g^{W}_{ip} - g^{W}_{it}, \qquad O_{it} = g^{O}_{ip} - g^{O}_{it},
+```
 
-$$S_{it} = 50\,(C^{N}_{ip} - C^{N}_{it})\left(\frac{1}{E_{ip}} + \frac{1}{E_{it}}\right), \qquad D_{it} = 50\,(C^{N}_{ip} + C^{N}_{it})\left(\frac{1}{E_{ip}} - \frac{1}{E_{it}}\right).$$
+```math
+S_{it} = 50 (C^{N}_{ip} - C^{N}_{it})\left(\frac{1}{E_{ip}} + \frac{1}{E_{it}}\right), \qquad D_{it} = 50 (C^{N}_{ip} + C^{N}_{it})\left(\frac{1}{E_{ip}} - \frac{1}{E_{it}}\right).
+```
 
-$D$ and $S$ are the Shapley split of the change in the normalised share into the part due to total generation (the denominator) and the part due to normalised clean output (the numerator). The decomposition leaves no residual: in the released data the four components add up to $DD$ with an absolute error below $10^{-12}$ pp.
+$`D`$ and $`S`$ are the Shapley split of the change in the normalised share into the part due to total generation (the denominator) and the part due to normalised clean output (the numerator). The decomposition leaves no residual: in the released data the four components add up to $`DD`$ with an absolute error below $`10^{-12}`$ pp.
 
 | Component | Symbol | Positive when | Nature |
 |---|---|---|---|
-| Weather / resource | $W$ | hydro and wind conditions are worse than at the peak | temporary |
-| Nuclear availability | $O$ | reactor availability is lower than at the peak | temporary |
-| Demand dilution | $D$ | total generation has grown since the peak | persistent |
-| Structural | $S$ | normalised clean output is lower than at the peak | persistent |
+| Weather / resource | $`W`$ | hydro and wind conditions are worse than at the peak | temporary |
+| Nuclear availability | $`O`$ | reactor availability is lower than at the peak | temporary |
+| Demand dilution | $`D`$ | total generation has grown since the peak | persistent |
+| Structural | $`S`$ | normalised clean output is lower than at the peak | persistent |
 
-$W$ and $O$ disappear when hydrology and reactor availability return to normal. $D + S$ closes only when clean capacity catches up with demand.
+$`W`$ and $`O`$ disappear when hydrology and reactor availability return to normal. $`D + S`$ closes only when clean capacity catches up with demand.
 
-**ETGEI-WN** (weather-normalised drawdown) applies the same running-peak drawdown to $X^{N}$ instead of $X$. Because it depends on the normalisation window, it is reported with a band (`DDN_lower`, `DDN_upper`) given by its minimum and maximum across three window rules: the Directive's trailing windows, centred windows and full-sample means.
+**ETGEI-WN** (weather-normalised drawdown) applies the same running-peak drawdown to $`X^{N}`$ instead of $`X`$. Because it depends on the normalisation window, it is reported with a band (`DDN_lower`, `DDN_upper`) given by its minimum and maximum across three window rules: the Directive's trailing windows, centred windows and full-sample means.
 
 ### Drawdown episodes
 
@@ -92,7 +102,7 @@ An episode runs from a running peak until the clean share returns to within 0.5 
 | `DDN_lower`, `DDN_upper` | ETGEI-WN band across window rules | pp |
 | `micro_flag` | Total generation below 1 TWh in the latest year | |
 
-In the long database, `ETGEI_W`, `ETGEI_O`, `ETGEI_D` and `ETGEI_S` are the four components ($W$, $O$, $D$, $S$); `ETGEI_D` is the demand-dilution component, not the index family.
+In the long database, `ETGEI_W`, `ETGEI_O`, `ETGEI_D` and `ETGEI_S` are the four components ($`W`$, $`O`$, $`D`$, $`S`$); `ETGEI_D` is the demand-dilution component, not the index family.
 
 ## Using the index
 
